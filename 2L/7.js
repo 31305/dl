@@ -135,10 +135,11 @@ Promise.all([ss('nlv.js'),import('./vp.js'),ss('ps.js')]).then(p=>{const v=new p
 	const snsvv=(p,d)=>
 	{
 		const sns=Boolean(p)==Boolean(d)
+		const pd=ps[0].vk==null;
 		if(ps[0].vk==null)ps[0].vk=0;
 		if(sns)
 		{
-			const nvk=Math.min(ps[0].vk+1,ctn);
+			const nvk=pd?ctn:Math.min(ps[0].vk+1,ctn);
 			ng[nvk]++;
 			ng[ps[0].vk]--
 			if(ng[ctn]==ps.length&&ps[0].vk!=nvk)vc=0
@@ -149,7 +150,7 @@ Promise.all([ss('nlv.js'),import('./vp.js'),ss('ps.js')]).then(p=>{const v=new p
 		else
 		{
 			if(ps[0].vk==null)ps[0].vk=0;
-			if(ps[ps.length-1].vk==ctn)
+			for(let k=0;k<2;k++)if(ps[ps.length-1].vk==ctn)
 			{
 				const n=ps.pop();
 				ps.splice(1,0,n);
