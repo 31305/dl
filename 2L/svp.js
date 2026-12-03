@@ -21,7 +21,7 @@ const vnv=async(v,p)=>
 		let k=0;
 		while(k<v.t.length)
 		{
-			t=await vnv(v.t[k]);
+			t=await vnv(v.t[k],p);
 			if(t||v.t[k].t)k++;
 			else break;
 		}
