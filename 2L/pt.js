@@ -24,23 +24,28 @@ const pt=(p)=>v.dk().then(()=>
 	document.body.appendChild(bg);
 	const psk=()=>{ng.style.transform='';bg.style.opacity=0;}
 	let s1=0,s2=0,kk=null;
-	const pvk=async(p)=>{ng.style.animation='';ng.style.opacity=0;await v.svb(p);ng.style.opacity=1;}
+	const pvk=async(p)=>{ng.style.animation='';await v.svb(p)}
 	let pv=null;
 	const vk=(p)=>{pv=p;return pvk(p);}
 	p.vk=vk;
-	const mpk=async()=>{
+	const mpk=async(t=1)=>{
+		ng.style.opacity=0;
 		if(ng.style.animation===''&&pv)await pvk(pv);
-		else
+		else if(t)
 		{
 			if(p.mv)await pvk([5,75]);
 			if(p.mpk)await p.mpk();
 		}
+		else 
+		{
+			if(pv)await pvk([70,2]);
+			if(p.npk)await p.npk();
+		}
 		ng.style.opacity=1;
 		if(!pv)return;
 		ng.style.animation='ndg 2s ease-out forwards';
-		ng.onanimationend=async()=>{psk();await pvk([51,8,75]);ng.style.animation='';}
+		ng.onanimationend=async()=>{psk();ng.style.opacity=0;await pvk([51,8,75]);ng.style.opacity=1;ng.style.animation='';}
 	};
-	const npk=async()=>{if(pv)await pvk([70,2]);if(p.npk)p.npk();};
 	document.onpointerdown=()=>{if(ng.style.opacity==0)return;bg.style.opacity=1;s1=0;s2=0;};
 	document.onpointermove=(p)=>{if(bg.style.opacity==1)
 	{
@@ -49,17 +54,17 @@ const pt=(p)=>v.dk().then(()=>
 		if(s1*s1+s2*s2>400)
 		{
 			psk();
-			npk();
+			mpk(0);
 		}
 	}}
-	document.onpointerup=()=>{console.log('tk');if(bg.style.opacity==0)return;psk();mpk()}
-	document.onpointerout=()=>{console.log('bk');psk();};
+	document.onpointerup=()=>{if(bg.style.opacity==0)return;psk();mpk()}
+	document.onpointerout=()=>{psk();};
 	document.onkeydown=(p)=>
 	{
 		if(v.bs||kk)return;
 		psk();
 		if(p.code==='Enter'||p.code==='KeyM')mpk();
-		else if(p.code==='Escape'||p.code=='KeyN')npk();
+		else if(p.code==='Escape'||p.code=='KeyN')mpk(0);
 	}	
 	p.sp=()=>
 	{
