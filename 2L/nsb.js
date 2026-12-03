@@ -1,0 +1,11 @@
+import svp from './svp.js'
+let v=null;
+try
+{
+	v=await (await fetch('https://raw.githubusercontent.com/31305/dl/refs/heads/master/2L/ssg/'+location.hash.splice(1))).json()
+}
+catch(p)
+{
+	v={v:[70,2,71,44,5,71,66,3,75]};
+}
+await svp(v,1);

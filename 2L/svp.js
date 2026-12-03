@@ -28,12 +28,14 @@ const vnv=async(v,p)=>
 		if(t)return 1;
 	}
 }
-const svp=async(v)=>
+const svp=async(v,sc=0)=>
 {
 	const p={};
 	await pt(p);
 	await mt.p(p)
-	return await vnv(v,p);
+	let t=0;
+	while(sc)t=await vnv(v,p);
+	return t;
 }
 export default svp;
 
