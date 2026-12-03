@@ -7,47 +7,47 @@ const dss=class
 	{
 		if(this.s[this.k].d)
 		{
-			if(!this.dk)this.p.vk(vg(this.s[this.k].s,this.ssg[this.s[this.k].d][0].s));
-			else this.p.vk([46,1,44,65,43,2,66,6,76,51,8,75]);
+			if(!this.dk)await this.p.vk(vg(this.s[this.k].s,this.ssg[this.s[this.k].d][0].s));
+			else await this.p.vk([46,1,44,65,43,2,66,6,76,51,8,75]);
 		}
-		else this.p.vk(this.s[this.k].s);
+		else await this.p.vk(this.s[this.k].s);
 	}
-	sk(s)
+	async sk(s)
 	{
 		this.s=this.ssg[s];
 		this.k=0;
 		this.dk=0;
 		this.p.mv=0;
-		this.v();
+		await this.v();
 	}
-	npk()
+	async npk()
 	{
-		if(!this.dk)this.s.k=0;
+		if(!this.dk)this.d.k=0;
 		else
 		{
 			this.dk=0;
 			this.p.mv=0;
 			this.k++;
 			if(this.k==this.s.length)this.k=0;
-			this.v();
+			await this.v();
 		}
 	}
-	mpk()
+	async mpk()
 	{
 		console.log(this.k);
 		if(!this.s[this.k].d)
 		{
 			this.k++;
 			if(this.k==this.s.length)this.k=0;
-			this.v();
+			await this.v();
 		}
 		else if(!this.dk)
 		{
 			this.dk=1;
 			this.p.mv=1;
-			this.v();
+			await this.v();
 		}
-		else this.sk(this.s[this.k].d);
+		else await this.sk(this.s[this.k].d);
 	}
 }
 pt(p).then(()=>
@@ -76,12 +76,12 @@ pt(p).then(()=>
 	const ds=new dss();
 	ds.p=p;
 	ds.ssg=ssg;
-	p.mpk=()=>
+	p.mpk=async()=>
 	{
-		p.vk([46,1,44,65,43,2,66,31,51,8,76,56,9,66]);
-		p.mpk=()=>
+		await p.vk([46,1,44,65,43,2,66,31,51,8,76,56,9,66]);
+		p.mpk=async()=>
 		{
-			ds.sk(1);
+			await ds.sk(1);
 			p.mpk=()=>ds.mpk();
 			p.npk=()=>ds.npk();
 		}
