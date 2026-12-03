@@ -2,7 +2,7 @@ import svp from './svp.js'
 let v=null;
 try
 {
-	v=await (await fetch('https://raw.githubusercontent.com/31305/dl/refs/heads/master/2L/ssg/'+location.hash.splice(1))).json()
+	v=await (await fetch('https://raw.githubusercontent.com/31305/dl/refs/heads/master/2L/ssg/'+location.hash.splice(1))+'.json').json()
 }
 catch(p)
 {
