@@ -19,6 +19,7 @@ function pk(m,kn)
 	})})
 }
 self.addEventListener('fetch',m=>{
+	if(m.request.method!=='GET')return;
 	if(m.request.url.startsWith(self.location.origin))
 	{
 		if(ph=='p'||m.request.url.length<=self.location.origin.length+1||m.request.url.includes('html'))
