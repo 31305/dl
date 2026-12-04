@@ -9,4 +9,5 @@ catch(p)
 {
 	v={v:[70,2,71,44,5,71,66,3,75]};
 }
-await svp(v,1);
+const s=new svp();
+while(1)await s.b(v);

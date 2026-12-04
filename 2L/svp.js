@@ -13,11 +13,17 @@ const mt=
 }
 const vnv=async(v,p)=>
 {
+	let pv=0;
 	while(1)
 	{
-		await p.vk(v.v);
-		let t=await mt.p(p);
-		if(!v.t||!t)return t;
+		let t=1;
+		if(pv||v.v)
+		{
+			await p.vk(v.v||v.vbv);
+			t=await mt.p(p);
+			if(!v.t||!t)return t;
+		}
+		pv=1;
 		let k=0;
 		while(k<v.t.length)
 		{
@@ -28,14 +34,18 @@ const vnv=async(v,p)=>
 		if(t)return 1;
 	}
 }
-const svp=async(v,sc=0)=>
+const svp=class
 {
-	const p={};
-	await pt(p);
-	await mt.p(p)
-	let t=0;
-	while(sc)t=await vnv(v,p);
-	return t;
+	async b(v)
+	{
+		if(!this.p)
+		{
+			this.p={};
+			await pt(this.p);
+			await mt.p(this.p);
+		}
+		return await vnv(v,this.p);
+	}
 }
 export default svp;
 
