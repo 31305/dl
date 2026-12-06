@@ -35,5 +35,7 @@ const vp=class
 		});
 	}
 }
+let v=null;
+export const vd=async()=>{if(!v)v=(async()=>{const v=new vp();await v.dk();return v;})();return v=await v;}
 export default vp;
 

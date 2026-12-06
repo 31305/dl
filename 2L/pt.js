@@ -1,5 +1,4 @@
-import vp from './vp.js';
-const v=new vp();
+import {vd} from './vp.js';
 const vvss=document.createElement('style');
 vvss.textContent=`
 	@keyframes ndg{
@@ -8,20 +7,22 @@ vvss.textContent=`
 	}
 `;
 document.head.appendChild(vvss);
-const pt=(p)=>v.dk().then(()=>
+const pt=(p)=>vd().then((v)=>
 {
-	document.documentElement.style.userSelect="none";
-	document.body.style.touchAction='none';
-	document.body.style.display='grid';
-	document.body.style.placeItems='center';
-	document.body.style.height='100dvh';
+	const pts=document.createElement('div');
+	document.body.appendChild(pts);
+	pts.style.userSelect='none';
+	pts.style.touchAction='none';
+	pts.style.display='grid';
+	pts.style.placeItems='center';
+	pts.style.height='100dvh';
 	document.oncontextmenu=(p)=>p.preventDefault()
 	const ng=document.createElement('div');
 	ng.style='opacity:1;display:block;position:absolute;border-radius:50%;background-color:white;width:20px;height:20px'
-	document.body.appendChild(ng);
+	pts.appendChild(ng);
 	const bg=document.createElement('div');
 	bg.style='opacity:0;display:block;position:absolute;border-radius:50%;border:5px solid white;width:60px;height:60px'
-	document.body.appendChild(bg);
+	pts.appendChild(bg);
 	const psk=()=>{ng.style.transform='';bg.style.opacity=0;}
 	let s1=0,s2=0,kk=null;
 	const pvk=async(p)=>{ng.style.animation='';await v.svb(p)}
