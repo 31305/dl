@@ -35,6 +35,7 @@
 		v.onload=()=>{dl().then((p)=>{window.p=p;});};
 		document.head.appendChild(v);
 	}
+	if(location.href===location.origin+'/')window.history.replaceState(null,"","/9#1")
 	if((location.pathname=='/2L.html'||location.pathname=='/'||location.pathname=='/index.html')&&!location.search.endsWith('.js'))
 		njss();
 	else
