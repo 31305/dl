@@ -26,7 +26,10 @@ const pt=(p)=>vd().then((v)=>
 	const bg=document.createElement('div');
 	bg.style='opacity:0;display:block;position:absolute;border-radius:50%;border:5px solid white;width:70px;height:70px'
 	pts.appendChild(bg);
-	const psk=()=>{ng.style.transform='';bg.style.opacity=0;}
+	const ngv=document.createElement('div');
+	ngv.style='top:20px;left:20px;display:block;position:absolute;border-radius:50%;border:5px solid white;width:20px;height:20px'
+	bg.appendChild(ngv);
+	const psk=()=>{ng.style.transform='';ngv.style.transform='';bg.style.opacity=0;}
 	let s1=0,s2=0,kk=null;
 	const pvk=async(p)=>{ng.style.animation='';await v.svb(p)}
 	let pv=null;
@@ -50,12 +53,15 @@ const pt=(p)=>vd().then((v)=>
 		ng.style.animation='ndg 2s ease-out forwards';
 		ng.onanimationend=async()=>{psk();ng.style.opacity=0;await pvk([51,8,75]);ng.style.opacity=1;ng.style.animation='';}
 	};
-	document.onpointerdown=()=>{if(ng.style.opacity==0)return;bg.style.opacity=1;s1=0;s2=0;};
-	document.onpointermove=(p)=>{if(bg.style.opacity==1)
+	document.onpointerdown=()=>{if(ng.style.opacity==0)return;bg.style.opacity=0.2;s1=0;s2=0;};
+	document.onpointermove=(p)=>{if(bg.style.opacity!=='0')
 	{
 		s1+=p.movementX;s2+=p.movementY;
 		ng.style.transform=`translate3d(${s1}px,${s2}px,0)`;
-		if(s1*s1+s2*s2>400)
+		ngv.style.transform=`translate3d(${s1}px,${s2}px,0)`;
+		const vk=s1*s1+s2*s2;
+		bg.style.opacity=vk/400*.8+.2;
+		if(vk>400)
 		{
 			psk();
 			mpk(0);
