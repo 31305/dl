@@ -40,6 +40,10 @@ struct vm
 vm v;
 extern "C"
 {
+EMSCRIPTEN_KEEPALIVE void dssv(int dss)
+{
+	v.vk.dss=dss;
+}
 EMSCRIPTEN_KEEPALIVE void jb(unsigned char* vk,int vs)
 {
 	v.b(std::span<const unsigned char>((unsigned char*)vk,vs));

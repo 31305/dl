@@ -4,6 +4,7 @@ const vp=class
 	bs=false;
 	vp=null;
 	pv=null;
+	dss=false;
 	svb=async(s,nb=0)=>
 	{
 		if(nb&&this.bs)return;
@@ -31,6 +32,7 @@ const vp=class
 			if(this.bs||this.p==undefined)d();
 			this.bs=true;
 			this.vp=()=>{this.vp=null;pd();}
+			this.p.ccall('dssv',null,['number'],[this.dss]);
 			this.p.ccall('jb',null,['array','number'],[new Uint8Array(v),v.length]);
 		});
 	}
