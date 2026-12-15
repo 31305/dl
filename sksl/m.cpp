@@ -3,6 +3,8 @@
 #include<sndfile.h>
 #endif
 #include<iostream>
+#include<string_view>
+#include<vector>
 bool vksvl=0;
 void lk(void* nv,float l)
 {
@@ -20,6 +22,7 @@ void lk(void* nv,float l)
 }
 int main(int nds,char* nd[])
 {
+	std::vector<std::string_view> ndc(nd+1,nd+nds);
 	vk::vks m;
 	m.smg=1;
 	void *tp=0;
@@ -35,6 +38,8 @@ int main(int nds,char* nd[])
 		uint32_t dl[7]={0x2e736e64,28,0xffffffff,6,(uint32_t)m.mt.outputSampleRate(),1};
 		fwrite(dl,4,7,stdout);
 	}
+	for(size_t k=0;k<ndc.size();k++)
+		if(ndc[k]=="--dss")m.dss=1;
 	while(!std::cin.eof())
 	{
 		std::string l;
