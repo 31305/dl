@@ -120,7 +120,7 @@ inline double vnv(const v &dv,bool db)
 {
 	return (!db&&(1||dv.sg||dv.n))?sgvv:nv;
 }
-inline double vm(const v& dv,short vk,bool db=0)
+inline double vm(const v& dv,short vk,bool db=0,bool dss=0)
 {
 	double vmk[][8]=
 		{{0.8,0.65,0.65,0.65,1.31,1.23,1.31,1.67},
@@ -164,8 +164,13 @@ inline double vm(const v& dv,short vk,bool db=0)
 			return vmk[6][vk];
 		else if(dv.cs==v::csp::kt)
 		{
-			if(!dv.vg)
+			if(!dv.vg&&!dss)
 				return vmk[7][vk];
+			else if(!dv.vg)
+			{
+				if(!db)return vmk[0][vk];
+				else return vmk[2][vk];
+			}
 			else
 			{
 				if(!db)
@@ -175,8 +180,13 @@ inline double vm(const v& dv,short vk,bool db=0)
 		}
 		else if(dv.cs==v::csp::ko)
 		{
-			if(!dv.vg)
+			if(!dv.vg&&!dss)
 				return vmk[9][vk];
+			else if(!dv.vg)
+			{
+				if(!db)return vmk[0][vk];
+				else return vmk[4][vk];
+			}
 			else
 			{
 				if(!db)
@@ -246,11 +256,11 @@ inline double vm(const v& dv,short vk,bool db=0)
 	}
 	return 0;
 }
-inline double sdvm(const v &dv,bool db=0)
+inline double sdvm(const v &dv,bool db=0,bool dss=0)
 {
 	if(dv.vv==3)return vnv(dv,db);
 	else if(dv.nt&&dv.cs==v::csp::m)return 1.8;
-	else return vm(dv,6-1,db);
+	else return vm(dv,6-1,db,dss);
 }
 inline double hgs(const v &dv)
 {
@@ -372,6 +382,7 @@ struct stslp
 };
 struct vks
 {
+	bool dss=0;
 	bool smg=0,spnkp=0;
 	typedef double skp;
 	GS::VTM::VocalTractModel5<skp,1> mt=GS::VTM::VocalTractModel5<double,1>();
@@ -421,7 +432,7 @@ struct vks
 			if(0)printf("%d",pv.sv);
 			double dm=mk;
 			double vvd=dm*0.75;
-			double vd=pv.sv?(pv.vg?dm*2.5:pv.sd?dm*2:dm):vvd;
+			double vd=pv.sv?(pv.vg?dm*(dss?3:2.5):pv.sd?dm*2:dm):vvd;
 			if(0&&pv.sg&&!nv&&pv1.sv&&!(!dv&&!pv0.sv))vd*=1.2;
 			if(!nv&&pv.sv&&pv1.sv)
 				vd+=vvd;
@@ -480,15 +491,15 @@ struct vks
 				};
 				const double m1=0.2,m2=0.35;
 				const std::array<int,9> svk={7,8,9,10,11,12,13,14,mt.PARAM_R6A};
-				const auto svm=[](const v &dv,int k,bool db=0)
+				const auto svm=[this](const v &dv,int k,bool db=0)
 				{
 					if(k<8)
 					{
 						if(0&&dv.vv&&vm(dv,k)>sgvv)
 							return 2.0;
-						return vm(dv,k,db);
+						return vm(dv,k,db,dss);
 					}
-					else return sdvm(dv,db);
+					else return sdvm(dv,db,dss);
 				};
 				double ds=-15,ns=-19,sts=-21,sds=ds;
 				if(0){ds=-10;ns=-13;sts=-15;sds=ds;}
@@ -589,7 +600,7 @@ struct vks
 									,0)
 								,vds,1,vds-dm*(pv.sv?m2:m1),1,1.0/dm/0.5);
 					}
-				if(pv.vg)
+				if(pv.vg||(dss&&(pv.cs==v::csp::ko||pv.cs==v::csp::kt)))
 					for(size_t k=0;k<svk.size();k++)
 					{
 						double vds=vd;
