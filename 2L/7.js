@@ -69,16 +69,16 @@ Promise.all([ss('nlv.js'),import('./vp.js'),ss('ps.js')]).then(p=>{const v=new p
 	document.body.style.height='100dvh';
 	document.body.style.placeItems='center';
 	const sd=document.createElement('div');
-	sd.style.display='inline-block';
+	sd.style.display='grid';
+	sd.style.placeItems='center';
 	sd.style.lineHeight=0
 	sd.appendChild(cp);
 	const psd=document.createElement('div');
 	psd.style.whiteSpace='nowrap';
-	sd.appendChild(psd);
 	const csgb=document.createElement('span');
 	csgb.className='cb';
 	const cds=document.createElement('div');
-	cds.style=`margin-top:calc(1*var(--m));border:var(--m) solid white;display:none;
+	cds.style=`margin:calc(1*var(--m));border:var(--m) solid white;display:none;
 		place-items:center;width:calc(32*var(--m));height:calc(32*var(--m))`;
 	cds.appendChild(csgb);
 	const cm=document.createElement('img');
@@ -90,6 +90,7 @@ Promise.all([ss('nlv.js'),import('./vp.js'),ss('ps.js')]).then(p=>{const v=new p
 	cm.draggable=false;
 	cds.appendChild(cm);
 	sd.appendChild(cds);
+	sd.appendChild(psd);
 	sd.style.margin=0;
 	sd.style.textAlign='center'
 	const nsk=(n)=>
@@ -220,7 +221,7 @@ Promise.all([ss('nlv.js'),import('./vp.js'),ss('ps.js')]).then(p=>{const v=new p
 		else
 		{
 			spv(0,0,0);
-			for(let k=1;k<pdvk;k++)
+			for(let k=1;k<pdvk&&k<ps.length;k++)
 			{
 				if(ps[k].vk>0)spv(k,k,0);
 				else if(ps[k].vk==null&&ng[0]<ps.length)
