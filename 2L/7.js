@@ -1,3 +1,4 @@
+import dsnm from './dsnm.js';
 const ss=(n)=>
 {
 	return new Promise((p,d)=>
@@ -72,7 +73,23 @@ Promise.all([ss('nlv.js'),import('./vp.js'),ss('ps.js')]).then(p=>{const v=new p
 	sd.style.lineHeight=0
 	sd.appendChild(cp);
 	const psd=document.createElement('div');
+	psd.style.whiteSpace='nowrap';
 	sd.appendChild(psd);
+	const csgb=document.createElement('span');
+	csgb.className='cb';
+	const cds=document.createElement('div');
+	cds.style=`margin-top:calc(1*var(--m));border:var(--m) solid white;display:none;
+		place-items:center;width:calc(32*var(--m));height:calc(32*var(--m))`;
+	cds.appendChild(csgb);
+	const cm=document.createElement('img');
+	cm.style.display='none';
+	cm.style.userSelect='none';
+	cm.style.objectFit='cover';
+	cm.style.width=mnl(30);
+	cm.style.height=mnl(30);
+	cm.draggable=false;
+	cds.appendChild(cm);
+	sd.appendChild(cds);
 	sd.style.margin=0;
 	sd.style.textAlign='center'
 	const nsk=(n)=>
@@ -98,6 +115,24 @@ Promise.all([ss('nlv.js'),import('./vp.js'),ss('ps.js')]).then(p=>{const v=new p
 	}
 	const vvss=document.createElement('style');
 	vvss.textContent=`
+	.cb{
+		width:calc(10 * var(--m));
+		height:calc(10 * var(--m));
+		border:calc(1 * var(--m)) solid #FFF;
+		border-bottom-color:transparent;
+		border-radius:50%;
+		display:inline-block;
+		box-sizing:border-box;
+		animation:ck 1s linear infinite;
+	}
+	@keyframes ck{
+		0%{
+			transform:rotate(0deg);
+		}
+		100%{
+			transform:rotate(360deg);
+		}
+	}
 	.nv{
 		border-color:white;
 	}
@@ -129,6 +164,36 @@ Promise.all([ss('nlv.js'),import('./vp.js'),ss('ps.js')]).then(p=>{const v=new p
 			if(k==ctn)l='#'+l.padStart(ps.length.toString().length+1)
 			nlk(l,k==ctn?k+1:k)
 		}
+		if(!ps[0].cd)
+		{
+			window.dcksk=0;
+			cds.style.display='none';
+		}
+		const cvs=120;
+		const sr=()=>
+		{
+			const k=ps[0].cd;
+			window.dcksk=k;
+			cds.style.display='inline-grid';
+			csgb.style.display='';
+			cm.style.display='none';
+			return dsnm(k,cvs).then(p=>
+			{
+				cm.src=p;
+				cm.onload=()=>
+				{
+					URL.revokeObjectURL(p);
+					if(dcksk==k)
+					{
+						cm.style.display='';
+						csgb.style.display='none';
+					}
+				}
+			}).catch((p)=>{if(dcksk==k)csgb.style.display='none';throw(p);})
+		}
+		cds.onclick=()=>{if(csgb.style.display=='none'&&cm.style.display=='none')sr();}
+		(vc&&ps[0].cd&&(!window.dcksk||window.dcksk!=ps[0].cd)?sr():Promise.resolve()).then(()=>
+			{for(let pk=1;pk<5&&pk<ps.length;pk++)if(ps[pk].cd)dsnm(ps[pk].cd,cvs,0);})
 	}
 	nlk('-'.repeat(ps.length.toString()+2),ctn)
 	pnlk()
