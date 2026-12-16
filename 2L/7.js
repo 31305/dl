@@ -202,31 +202,34 @@ Promise.all([ss('nlv.js'),import('./vp.js'),ss('ps.js')]).then(p=>{const v=new p
 		const sns=Boolean(p)==Boolean(d)
 		const pd=ps[0].vk==null;
 		if(ps[0].vk==null)ps[0].vk=0;
+		const spv=(p,d,nvk)=>
+		{
+			const tp=p==d?ps[p]:ps.splice(p,1)[0];
+			ng[nvk]++;
+			ng[tp.vk]--;
+			tp.vk=nvk;
+			if(p!=d)ps.splice(d,0,tp);
+		}
 		if(sns)
 		{
-			const nvk=pd?ctn:Math.min(ps[0].vk+1,ctn);
-			ng[nvk]++;
-			ng[ps[0].vk]--
-			if(ng[ctn]==ps.length&&ps[0].vk!=nvk)vc=0
-			ps[0].vk=nvk;
-			const tp=ps.shift()
-			ps.splice(location.hash.endsWith('.')?ps.length:Math.min(pdvk**tp.vk-1,ps.length),0,tp)
+			const pvk=ps[0].vk;
+			const nvk=(pd&&0)?ctn:Math.min(pvk+1,ctn);
+			spv(0,location.hash.endsWith('.')?ps.length:Math.min(pdvk**nvk-1,ps.length),nvk);
+			if(ng[ctn]==ps.length&&pvk!=nvk)vc=0
 		}
 		else
 		{
-			if(ps[0].vk==null)ps[0].vk=0;
-			for(let k=0;k<2;k++)if(ps[ps.length-1].vk==ctn)
+			spv(0,0,0);
+			for(let k=1;k<pdvk;k++)
 			{
-				const n=ps.pop();
-				ps.splice(1,0,n);
-				ps[1].vk=0;
-				ng[ctn]--;
-				ng[0]++;
+				if(ps[k].vk>0)spv(k,k,0);
+				else if(ps[k].vk==null&&ng[0]<ps.length)
+				{
+					let pk=k;
+					while(ps[pk].vk==null)pk++;
+					spv(pk,k,0);
+				}
 			}
-			const nvk=0
-			ng[nvk]++;
-			ng[ps[0].vk]--
-			ps[0].vk=nvk
 		}
 		pnlk();
 		return sns?Promise.resolve():v.b([70,2])
