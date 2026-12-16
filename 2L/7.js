@@ -165,7 +165,7 @@ Promise.all([ss('nlv.js'),import('./vp.js'),ss('ps.js')]).then(p=>{const v=new p
 			if(k==ctn)l='#'+l.padStart(ps.length.toString().length+1)
 			nlk(l,k==ctn?k+1:k)
 		}
-		if(!ps[0].cd)
+		if(!(vc&&ps[0].cd))
 		{
 			window.dcksk=0;
 			cds.style.display='none';
@@ -221,7 +221,7 @@ Promise.all([ss('nlv.js'),import('./vp.js'),ss('ps.js')]).then(p=>{const v=new p
 		else
 		{
 			spv(0,0,0);
-			for(let k=1;k<pdvk&&k<ps.length;k++)
+			if(!pd)for(let k=1;k<pdvk&&k<ps.length;k++)
 			{
 				if(ps[k].vk>0)spv(k,k,0);
 				else if(ps[k].vk==null&&ng[0]<ps.length)
