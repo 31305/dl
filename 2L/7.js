@@ -1,4 +1,5 @@
 import dsnm from './dsnm.js';
+import ps from './ps.js';
 const ss=(n)=>
 {
 	return new Promise((p,d)=>
@@ -11,7 +12,7 @@ const ss=(n)=>
 		document.body.appendChild(v);
 	});
 }
-Promise.all([ss('nlv.js'),import('./vp.js'),ss('ps.js')]).then(p=>{const v=new p[1].default();v.dk().then(p=>
+Promise.all([ss('nlv.js'),import('./vp.js')]).then(p=>{const v=new p[1].default();v.dk().then(p=>
 {
 	if(Number(location.hash.slice(1)))
 	{
@@ -214,7 +215,7 @@ Promise.all([ss('nlv.js'),import('./vp.js'),ss('ps.js')]).then(p=>{const v=new p
 		if(sns)
 		{
 			const pvk=ps[0].vk;
-			const nvk=(pd&&0)?ctn:Math.min(pvk+1,ctn);
+			const nvk=(pd&&1)?ctn:Math.min(pvk+1,ctn);
 			spv(0,location.hash.endsWith('.')?ps.length:Math.min(pdvk**nvk-1,ps.length),nvk);
 			if(ng[ctn]==ps.length&&pvk!=nvk)vc=0
 		}
@@ -226,7 +227,8 @@ Promise.all([ss('nlv.js'),import('./vp.js'),ss('ps.js')]).then(p=>{const v=new p
 				if(ps[k].vk>0)spv(k,k,0);
 				else if(ps[k].vk==null&&ng[0]<ps.length)
 				{
-					let pk=k;
+					let pk=ps.length-1;
+					if(ps[pk].vk==null)pk=k;
 					while(ps[pk].vk==null)pk++;
 					spv(pk,k,0);
 				}
