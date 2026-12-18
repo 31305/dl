@@ -55,11 +55,12 @@ Promise.all([ss('nlv.js'),import('./vp.js')]).then(p=>{const v=new p[1].default(
 				if(v)s.fillRect(s1+ppk,s2+pk,1,1)
 			}
 	}
-	pv.fillStyle='darkblue';
+	const ssv='#222'
+	pv.fillStyle=ssv;
 	pv.fillRect(0,0,cp.width,cp.height)
 	const nlk=(n,dg=0)=>
 	{
-		pv.fillStyle='darkblue';
+		pv.fillStyle=ssv;
 		pv.fillRect(0,2+dg*8,cp.width,8);
 		pv.fillStyle='white';
 		for(let k=0;k<n.length;k++)knl(pv,n[n.length-1-k],cp.width-10-k*8,2+dg*8)
@@ -86,6 +87,7 @@ Promise.all([ss('nlv.js'),import('./vp.js')]).then(p=>{const v=new p[1].default(
 	cm.style.display='none';
 	cm.style.userSelect='none';
 	cm.style.objectFit='cover';
+	cm.style.imageRendering='auto';
 	cm.style.width=mnl(30);
 	cm.style.height=mnl(30);
 	cm.draggable=false;
@@ -107,7 +109,7 @@ Promise.all([ss('nlv.js'),import('./vp.js')]).then(p=>{const v=new p[1].default(
 		n.className='nv';
 		n.style.imageRendering='pixelated';
 		n.pv=n.getContext('2d');
-		n.pv.fillStyle='darkblue'
+		n.pv.fillStyle=ssv
 		n.pv.fillRect(0,0,12,12)
 	}
 	const nsnl=(s,n,sv=0)=>
@@ -258,7 +260,7 @@ Promise.all([ss('nlv.js'),import('./vp.js')]).then(p=>{const v=new p[1].default(
 	})
 	nsk(bs);
 	bs.className=''
-	bs.style.borderColor='darkblue'
+	bs.style.borderColor=ssv
 	psd.appendChild(bs);
 	nsnl(bs,'"',0)
 	const pn=document.createElement('canvas');
