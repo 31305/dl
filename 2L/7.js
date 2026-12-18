@@ -147,6 +147,9 @@ Promise.all([ss('nlv.js'),import('./vp.js')]).then(p=>{const v=new p[1].default(
 	}
 	`;
 	document.head.appendChild(vvss);
+	const pn=document.createElement('canvas');
+	const nn=document.createElement('canvas');
+	const mn=document.createElement('canvas');
 	const bs=document.createElement('canvas');
 	const npks=(k)=>()=>
 	{
@@ -168,6 +171,8 @@ Promise.all([ss('nlv.js'),import('./vp.js')]).then(p=>{const v=new p[1].default(
 			if(k==ctn)l='#'+l.padStart(ps.length.toString().length+1)
 			nlk(l,k==ctn?k+1:k)
 		}
+		mn.style.display=vc?'inline-block':'none';
+		nn.style.display=mn.style.display;
 		if(!(vc&&ps[0].cd))
 		{
 			window.dcksk=0;
@@ -200,7 +205,6 @@ Promise.all([ss('nlv.js'),import('./vp.js')]).then(p=>{const v=new p[1].default(
 			{for(let pk=1;pk<5&&pk<ps.length;pk++)if(ps[pk].cd)dsnm(ps[pk].cd,cvs,0);})
 	}
 	nlk('-'.repeat(ps.length.toString()+2),ctn)
-	pnlk()
 	const snsvv=(p,d)=>
 	{
 		const sns=Boolean(p)==Boolean(d)
@@ -261,19 +265,16 @@ Promise.all([ss('nlv.js'),import('./vp.js')]).then(p=>{const v=new p[1].default(
 	nsk(bs);
 	bs.className=''
 	bs.style.borderColor=ssv
-	psd.appendChild(bs);
+	if(0)psd.appendChild(bs);
 	nsnl(bs,'"',0)
-	const pn=document.createElement('canvas');
 	nsk(pn);
 	psd.appendChild(pn);
 	nsnl(pn,'?')
 	pn.onclick=pnk
-	const nn=document.createElement('canvas');
 	nsk(nn);
 	psd.appendChild(nn);
 	nsnl(nn,'x')
 	nn.onclick=nnk
-	const mn=document.createElement('canvas');
 	nsk(mn);
 	psd.appendChild(mn);
 	nsnl(mn,'o')
@@ -289,4 +290,5 @@ Promise.all([ss('nlv.js'),import('./vp.js')]).then(p=>{const v=new p[1].default(
 	}
 	pvsk();
 	window.addEventListener("resize",pvsk);
+	pnlk()
 })})
