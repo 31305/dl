@@ -432,6 +432,9 @@ struct vks
 			mt.outputBuffer().resize(0);
 		};
 		double vkg=0;
+		double pknm=tr.dvk;
+		double spknm=pknm;
+		auto stnk=tr.stn.begin();
 		for(size_t vk=0;vk<gv.size();vk++)
 		{
 			v pv0={},pv1={};
@@ -462,9 +465,9 @@ struct vks
 				}
 				if(vs>1)vd+=std::max(3.0*dm-mk,(double)0.0);
 			}
-			int gs=std::max(1,(int)(0.004*mt.internalSampleRate()));
-			double nk=(double)gs/mt.internalSampleRate();
-			int ks=vd/nk;
+			const int gs=std::max(1,(int)(0.004*mt.internalSampleRate()));
+			const double nk=(double)gs/mt.internalSampleRate();
+			const int ks=(vd+(!tr.stn.size()?0:(pknm-spknm)))/nk;
 			for(int k=0;k<ks;k++)
 			{
 				double km=nk*k;
@@ -518,7 +521,7 @@ struct vks
 				if(vk==0&&k==0)
 				{
 					mt.reset();
-					ms[0][mt.PARAM_GLOT_PITCH]=ns;
+					ms[0][mt.PARAM_GLOT_PITCH]=tr.stn.size()?stnk->second:ns;
 					ms[0][mt.PARAM_GLOT_VOL]=0;
 					ms[0][mt.PARAM_ASP_VOL]=0;
 					ms[0][mt.PARAM_FRIC_VOL]=0;
@@ -535,8 +538,11 @@ struct vks
 					if(1)for(int dk=0;dk<tr.dvk*mt.internalSampleRate();dk++)
 						vp();
 				}
-				if(tr.stn.size())
+				if(tr.stn.size()&&stnk!=tr.stn.end())
 				{
+					if(spknm+km>=stnk->first)stnk++;
+					if(stnk!=tr.stn.begin())
+						ps(mt.PARAM_GLOT_PITCH,stnk->second,stnk->first-spknm,1,(stnk-1)->first-spknm);
 				}
 				else if(pv.ss==v::ssp::u)
 					ps(mt.PARAM_GLOT_PITCH,ds,dm*m1,1);
@@ -759,6 +765,8 @@ struct vks
 				if(0)printf("%d,%lf",k,vd);
 				vkg+=nk;
 			}
+			pknm+=vd;
+			spknm+=ks*nk;
 		}
 		if(0)printf("\n");
 		for(int k=0;k<mt.TOTAL_PARAMETERS;k++)
