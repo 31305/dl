@@ -120,7 +120,11 @@ inline double vnv(const v &dv,bool db)
 {
 	return (!db&&(1||dv.sg||dv.n))?sgvv:nv;
 }
-inline double vm(const v& dv,short vk,bool db=0,bool dss=0)
+struct tnvp
+{
+	bool dss=0;
+};
+inline double vm(const v& dv,short vk,bool db=0,tnvp tnv={})
 {
 	double vmk[][8]=
 		{{0.8,0.65,0.65,0.65,1.31,1.23,1.31,1.67},
@@ -164,7 +168,7 @@ inline double vm(const v& dv,short vk,bool db=0,bool dss=0)
 			return vmk[6][vk];
 		else if(dv.cs==v::csp::kt)
 		{
-			if(!dv.vg&&!dss)
+			if(!dv.vg&&!tnv.dss)
 				return vmk[7][vk];
 			else if(!dv.vg)
 			{
@@ -180,7 +184,7 @@ inline double vm(const v& dv,short vk,bool db=0,bool dss=0)
 		}
 		else if(dv.cs==v::csp::ko)
 		{
-			if(!dv.vg&&!dss)
+			if(!dv.vg&&!tnv.dss)
 				return vmk[9][vk];
 			else if(!dv.vg)
 			{
@@ -256,11 +260,11 @@ inline double vm(const v& dv,short vk,bool db=0,bool dss=0)
 	}
 	return 0;
 }
-inline double sdvm(const v &dv,bool db=0,bool dss=0)
+inline double sdvm(const v &dv,bool db=0,tnvp tnv={})
 {
 	if(dv.vv==3)return vnv(dv,db);
 	else if(dv.nt&&dv.cs==v::csp::m)return 1.8;
-	else return vm(dv,6-1,db,dss);
+	else return vm(dv,6-1,db,tnv);
 }
 inline double hgs(const v &dv)
 {
@@ -497,9 +501,9 @@ struct vks
 					{
 						if(0&&dv.vv&&vm(dv,k)>sgvv)
 							return 2.0;
-						return vm(dv,k,db,dss);
+						return vm(dv,k,db,{.dss=dss});
 					}
-					else return sdvm(dv,db,dss);
+					else return sdvm(dv,db,{.dss=dss});
 				};
 				double ds=-15,ns=-19,sts=-21,sds=ds;
 				if(0){ds=-10;ns=-13;sts=-15;sds=ds;}
