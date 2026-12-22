@@ -20,6 +20,7 @@ struct v
 	char vv;
 	bool mp,sg;
 	bool sm;
+	float vd=0;
 	bool operator==(const v&)const=default;
 };
 constexpr v vc[]=
@@ -393,7 +394,12 @@ struct vks
 	GS::VTM::Butterworth2LowPassFilter<skp> spnk;
 	double mk=0.1;
 	size_t vks=0;
-	void pmb(std::vector<v> gv,void (*p)(void*,float),void* nv)
+	struct trp
+	{
+		std::vector<std::pair<double,double>> stn;
+		double dvk,nvk;
+	};
+	void pmb(std::vector<v> gv,void (*p)(void*,float),void* nv,trp tr={.stn={},.dvk=.1,.nvk=.05})
 	{
 		spnk.update(mt.outputSampleRate(),4000);
 		double ms[2][decltype(mt)::TOTAL_PARAMETERS];
@@ -436,12 +442,12 @@ struct vks
 			if(0)printf("%d",pv.sv);
 			double dm=mk;
 			double vvd=dm*0.75;
-			double vd=pv.sv?(pv.vg?dm*(dss?3:2.5):pv.sd?dm*2:dm):vvd;
+			double vd=pv.vd?pv.vd:pv.sv?(pv.vg?dm*(dss?3:2.5):pv.sd?dm*2:dm):vvd;
 			if(0&&pv.sg&&!nv&&pv1.sv&&!(!dv&&!pv0.sv))vd*=1.2;
-			if(!nv&&pv.sv&&pv1.sv)
+			if(!pv.vd&&!nv&&pv.sv&&pv1.sv)
 				vd+=vvd;
-			if(!dv&&pv0.sv&&!pv.sv&&!nv&&!pv1.sv)vd=dm;
-			if(!dv&&pv0.sv&&!pv.sv)
+			if(!pv.vd&&!dv&&pv0.sv&&!pv.sv&&!nv&&!pv1.sv)vd=dm;
+			if(!pv.vd&&!dv&&pv0.sv&&!pv.sv)
 			{	
 				double mk=(pv0.sd?2.0*dm:dm)+vd;
 				int vs=1;
@@ -526,12 +532,15 @@ struct vks
 						ms[1][k]=ms[0][k];
 						mt.setParameter(k,ms[0][k]);
 					}
-					if(1)for(int dk=0;dk<mk*mt.internalSampleRate();dk++)
+					if(1)for(int dk=0;dk<tr.dvk*mt.internalSampleRate();dk++)
 						vp();
 				}
-				if(pv.ss==v::ssp::u)
+				if(tr.stn.size())
+				{
+				}
+				else if(pv.ss==v::ssp::u)
 					ps(mt.PARAM_GLOT_PITCH,ds,dm*m1,1);
-				if(pv.ss==v::ssp::a)
+				else if(pv.ss==v::ssp::a)
 				{
 					bool st=0;
 					for(size_t nk=vk+1;nk<gv.size();nk++)
@@ -544,7 +553,7 @@ struct vks
 					if(st)ps(mt.PARAM_GLOT_PITCH,sts,dm*m1,1);
 					else ps(mt.PARAM_GLOT_PITCH,ns,dm*m1,1);
 				}
-				if(pv.ss==v::ssp::s)
+				else if(pv.ss==v::ssp::s)
 					ps(mt.PARAM_GLOT_PITCH,ns,dm,1);
 				if(!nv&&pv1.ss==v::ssp::s)
 					ps(mt.PARAM_GLOT_PITCH,sds,vd,1,vd-dm*m2);
@@ -754,7 +763,7 @@ struct vks
 		if(0)printf("\n");
 		for(int k=0;k<mt.TOTAL_PARAMETERS;k++)
 			mt.setParameter(k,ms[1][k]);
-		for(int dk=0;dk<0.5*mk*mt.internalSampleRate();dk++)
+		for(int dk=0;dk<tr.nvk*mt.internalSampleRate();dk++)
 			vp();
 		vks++;
 		if(ct>ctdm)fprintf(stderr,"%lf > %lf @ %lu\n",ct,ctdm,vks);
